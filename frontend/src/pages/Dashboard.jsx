@@ -71,6 +71,7 @@ export default function Dashboard() {
   const [selectedCountries, setSelectedCountries] = useState([]);
   const [selectedProducts, setSelectedProducts] = useState([]);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [countrySearch, setCountrySearch] = useState("");
 
   // Fetch initial data
   useEffect(() => {
