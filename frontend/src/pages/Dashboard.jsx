@@ -450,37 +450,50 @@ export default function Dashboard() {
                       )}
                     </Button>
                   </PopoverTrigger>
-                  <PopoverContent className="w-96" data-testid="countries-popover">
-                    <Tabs defaultValue="ЕАЭС" className="w-full">
-                      <TabsList className="grid w-full grid-cols-4">
-                        {Object.keys(regions).map((region) => (
-                          <TabsTrigger key={region} value={region} className="text-xs">
-                            {region}
-                          </TabsTrigger>
-                        ))}
-                      </TabsList>
-                      {Object.entries(regions).map(([region, regionCountries]) => (
-                        <TabsContent key={region} value={region} className="space-y-2 mt-3">
-                          {regionCountries.map((country) => (
-                            <div key={country.id} className="flex items-center space-x-3">
-                              <Checkbox
-                                id={country.id}
-                                checked={selectedCountries.includes(country.id)}
-                                onCheckedChange={() => toggleCountry(country.id)}
-                                data-testid={`country-checkbox-${country.id}`}
-                              />
-                              <label
-                                htmlFor={country.id}
-                                className="text-sm cursor-pointer flex items-center gap-2"
-                              >
-                                {country.name}
-                                <span className="text-xs text-muted-foreground">({country.code})</span>
-                              </label>
-                            </div>
+                  <PopoverContent className="w-[500px]" data-testid="countries-popover">
+                    <div className="space-y-3">
+                      <Input
+                        placeholder="Поиск страны..."
+                        value={countrySearch}
+                        onChange={(e) => setCountrySearch(e.target.value)}
+                        className="h-9"
+                        data-testid="country-search-input"
+                      />
+                      <Tabs defaultValue={Object.keys(regions)[0] || "ЕАЭС"} className="w-full">
+                        <TabsList className="flex flex-wrap h-auto gap-1">
+                          {Object.keys(regions).map((region) => (
+                            <TabsTrigger key={region} value={region} className="text-xs px-2 py-1">
+                              {region}
+                            </TabsTrigger>
                           ))}
-                        </TabsContent>
-                      ))}
-                    </Tabs>
+                        </TabsList>
+                        <ScrollArea className="h-48 mt-3">
+                          {Object.entries(regions).map(([region, regionCountries]) => (
+                            <TabsContent key={region} value={region} className="space-y-2 mt-0">
+                              {regionCountries
+                                .filter(c => c.name.toLowerCase().includes(countrySearch.toLowerCase()))
+                                .map((country) => (
+                                <div key={country.id} className="flex items-center space-x-3">
+                                  <Checkbox
+                                    id={country.id}
+                                    checked={selectedCountries.includes(country.id)}
+                                    onCheckedChange={() => toggleCountry(country.id)}
+                                    data-testid={`country-checkbox-${country.id}`}
+                                  />
+                                  <label
+                                    htmlFor={country.id}
+                                    className="text-sm cursor-pointer flex items-center gap-2"
+                                  >
+                                    {country.name}
+                                    <span className="text-xs text-muted-foreground">({country.code})</span>
+                                  </label>
+                                </div>
+                              ))}
+                            </TabsContent>
+                          ))}
+                        </ScrollArea>
+                      </Tabs>
+                    </div>
                   </PopoverContent>
                 </Popover>
 
