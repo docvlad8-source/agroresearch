@@ -57,6 +57,13 @@ DATA_SOURCES = [
         "full_name": "Organisation for Economic Co-operation and Development",
         "url": "https://data.oecd.org",
         "description": "Организация экономического сотрудничества и развития"
+    },
+    {
+        "id": "rosstat",
+        "name": "Росстат",
+        "full_name": "Федеральная служба государственной статистики РФ",
+        "url": "https://rosstat.gov.ru",
+        "description": "Официальная статистика Российской Федерации"
     }
 ]
 
