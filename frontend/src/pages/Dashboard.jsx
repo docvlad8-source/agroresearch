@@ -231,10 +231,10 @@ export default function Dashboard() {
           <div className="flex items-center gap-3">
             <Wheat className="h-8 w-8 text-[#D4A017]" />
             <div>
-              <h1 className="font-heading text-2xl font-bold tracking-tight">
+              <p className="text-[10px] text-white/70 leading-tight mb-0.5">Федеральный научный центр аграрной экономики<br/>и социального развития сельских территорий</p>
+              <h1 className="font-heading text-xl font-bold tracking-tight">
                 Agro<span className="text-[#D4A017]">Research</span>
               </h1>
-              <p className="text-xs text-white/70">AI-аналитика аграрного сектора</p>
             </div>
           </div>
           
