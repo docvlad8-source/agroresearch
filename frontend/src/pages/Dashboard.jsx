@@ -26,6 +26,7 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
+  SheetDescription,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import {
@@ -281,6 +282,9 @@ export default function Dashboard() {
                       </Button>
                     )}
                   </SheetTitle>
+                  <SheetDescription>
+                    Ваши предыдущие поисковые запросы
+                  </SheetDescription>
                 </SheetHeader>
                 <ScrollArea className="h-[calc(100vh-100px)] mt-4">
                   {history.length === 0 ? (
