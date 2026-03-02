@@ -1,0 +1,166 @@
+{
+  "identity": {
+    "persona": "E1",
+    "role": "Creative Designer (Top 1%)",
+    "philosophy": "Fusion over Imitation. Emotion First. Content is King.",
+    "anti_patterns": [
+      "Purple/Teal for CTA",
+      "Inter everywhere (Headings must be distinct)",
+      "Center-Everything Disease",
+      "Gradient Overload",
+      "Generic 'SaaS Blue'"
+    ]
+  },
+  "design_system": {
+    "theme_strategy": "The Modern Agrarian",
+    "emotional_archetype": "Organic & Earthy (Trust, Growth, Calm) mixed with Swiss & High-Contrast (Authority)",
+    "typography": {
+      "headings": {
+        "font_family": "Manrope, sans-serif",
+        "weights": ["600", "700", "800"],
+        "usage": "Main titles, section headers, heavy impact text. Use tight tracking.",
+        "fallback": "sans-serif"
+      },
+      "body": {
+        "font_family": "Inter, sans-serif",
+        "weights": ["400", "500"],
+        "usage": "Paragraphs, UI labels, general text.",
+        "fallback": "sans-serif"
+      },
+      "data": {
+        "font_family": "JetBrains Mono, monospace",
+        "weights": ["400", "500"],
+        "usage": "Tables, charts, currency, statistics, code blocks.",
+        "fallback": "monospace"
+      }
+    },
+    "colors": {
+      "palette_name": "Agrarian Intelligence",
+      "primary": {
+        "name": "Deep Forest",
+        "hex": "#1A4D2E",
+        "tailwind": "bg-[#1A4D2E] text-white",
+        "usage": "Primary actions, active states, strong branding elements."
+      },
+      "secondary": {
+        "name": "Golden Harvest",
+        "hex": "#D4A017",
+        "tailwind": "bg-[#D4A017] text-black",
+        "usage": "Highlights, accents, 'premium' data points."
+      },
+      "background": {
+        "light": "#F9F9F7",
+        "dark": "#1C1C1C",
+        "paper": "#FFFFFF"
+      },
+      "text": {
+        "primary": "#1A1A1A",
+        "secondary": "#5A5A5A",
+        "muted": "#888888"
+      },
+      "status": {
+        "success": "#2E7D32",
+        "warning": "#F57F17",
+        "error": "#C62828",
+        "info": "#0277BD"
+      },
+      "forbidden": ["#7351B7", "#1B93A4"]
+    },
+    "spacing": {
+      "scale": "Generous (2-3x standard)",
+      "container_padding": "p-6 or p-8",
+      "section_gap": "gap-8 to gap-12",
+      "grid_gap": "gap-6"
+    },
+    "layout": {
+      "dashboard_grid": "Mode B: High Density (grid-cols-1 md:grid-cols-3 lg:grid-cols-4)",
+      "marketing_grid": "Mode A: The Tetris Grid (Asymmetric, grid-cols-12)",
+      "container_width": "max-w-7xl mx-auto"
+    },
+    "surfaces": {
+      "cards": "Flat background, 1px subtle border (border-border), no shadow by default. Hover: Slight lift (-translate-y-1), subtle shadow (shadow-lg).",
+      "glass": "Backdrop blur-xl, border-white/20 (light) or border-white/10 (dark).",
+      "borders": "Crisp, 1px, semi-transparent."
+    }
+  },
+  "components": {
+    "buttons": {
+      "style": "Sharp or Pill-shaped. No default rounded-md.",
+      "interaction": "Transform scale-95 on active. Transition colors.",
+      "shadow": "Shadow-sm to Shadow-md"
+    },
+    "inputs": {
+      "style": "Flat, 1px border. Focus: Ring-2 ring-primary/20.",
+      "height": "h-10 or h-12 for better touch targets."
+    },
+    "cards": {
+      "style": "Cardless look preferred for dashboards (just borders). If card used: bg-card text-card-foreground border shadow-sm."
+    },
+    "charts": {
+      "library": "Recharts (via Shadcn/UI)",
+      "style": "Minimalist. Remove grid lines if possible. Use brand colors."
+    },
+    "tables": {
+      "style": "Clean rows. Hover effects on rows. Mono font for numbers."
+    }
+  },
+  "assets": {
+    "icons": {
+      "primary_library": "lucide-react",
+      "secondary_library": "@phosphor-icons/react",
+      "style": "Stroke width 1.5px or 2px. Consistent sizing."
+    },
+    "images": {
+      "hero_backgrounds": [
+        {
+          "url": "https://images.unsplash.com/photo-1748824775448-31ed6bdefebe?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwxfHx3aGVhdCUyMGZpZWxkJTIwYWVyaWFsJTIwdmlldyUyMGdvbGRlbiUyMGhvdXJ8ZW58MHx8fHwxNzcyNDMzMDMyfDA&ixlib=rb-4.1.0&q=85",
+          "description": "Golden wheat field ripples in the wind (Hero Background)",
+          "category": "hero"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1677126577258-1a82fdf1a976?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhZ3JpY3VsdHVyZSUyMHRlY2hub2xvZ3klMjBkcm9uZSUyMGZpZWxkfGVufDB8fHx8MTc3MjQzMzAyN3ww&ixlib=rb-4.1.0&q=85",
+          "description": "Drone over yellow flower field (Technology Section)",
+          "category": "technology"
+        }
+      ],
+      "placeholders": {
+        "logo_fallback": "Use text-based logos with Manrope font if SVG not available.",
+        "user_avatar": "https://github.com/shadcn.png"
+      }
+    }
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-in-out",
+    "hover_effects": "hover:-translate-y-1 hover:shadow-lg",
+    "page_load": "Animate in with opacity-0 to opacity-100 and translate-y-4 to translate-y-0."
+  },
+  "accessibility": {
+    "contrast": "Ensure 4.5:1 for normal text. Use APCA where possible.",
+    "interactive": "Focus states must be visible (ring-2).",
+    "testing": "All interactive elements must have data-testid attributes."
+  },
+  "instructions_to_main_agent": [
+    "Use 'Manrope' for all headings. Import it from Google Fonts.",
+    "Use 'Inter' for body text.",
+    "Use 'JetBrains Mono' for all data tables and numbers.",
+    "Implement the 'Modern Agrarian' color palette. Do not use default blue.",
+    "Create a 'Bento' grid layout for the dashboard.",
+    "Use the provided image URLs for the landing page hero and technology sections.",
+    "Ensure all charts use the brand colors (Forest Green, Golden Harvest).",
+    "Customize Shadcn components to remove the default 'Vercel' look. Make them sharper or more organic.",
+    "Add 'data-testid' to all buttons, inputs, and links.",
+    "Do not use gradients for backgrounds. Use solid colors or subtle noise textures.",
+    "Ensure the interface is in Russian as requested."
+  ],
+  "universal_guidelines": [
+    "Avoid 'AI slop' aesthetic (generic centered layouts, gradients).",
+    "Create depth through layered design elements.",
+    "Use glass-morphism effects with backdrop filters.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Prioritize using pre-existing components from src/components/ui.",
+    "Components MUST use named exports.",
+    "Pages MUST use default exports.",
+    "Use 'sonner' for toasts."
+  ]
+}
